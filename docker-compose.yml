@@ -4,17 +4,25 @@ services:
   postgres:
     image: postgres:17-alpine
     container_name: database
-
+    restart: unless-stopped
     environment:
       POSTGRES_USER: centralprint
       POSTGRES_PASSWORD: centralprint
       POSTGRES_DB: centralprint
-    
+    volumes:
+      - pgdata:/var/lib/postgresql/data
     ports:
       - "5432:5432"
     
-    volumes:
-      - ./postgres_data:/var/lib/postgresql/data
+  pgadmin:
+    image: dpage/pgadmin4:9.17
+    container_name: pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@centralprint.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "8082:80"
 
 volumes:
-  postgres_data:
+  pgdata:
