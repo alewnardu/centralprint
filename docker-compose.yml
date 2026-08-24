@@ -1,0 +1,20 @@
+name: centralprint
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: database
+
+    environment:
+      POSTGRES_USER: centralprint
+      POSTGRES_PASSWORD: centralprint
+      POSTGRES_DB: centralprint
+    
+    ports:
+      - "5432:5432"
+    
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
